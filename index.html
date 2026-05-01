@@ -12,11 +12,12 @@
         .subtitle { text-align: center; color: #888; margin-bottom: 30px; font-size: 14px; border-bottom: 1px solid #333; padding-bottom: 20px; }
         .section-header { color: var(--gold); font-size: 18px; margin: 25px 0 15px 0; border-right: 4px solid var(--gold); padding-right: 10px; }
         .form-group { margin-bottom: 20px; }
-        label { display: block; margin-bottom: 8px; color: #bbb; }
+        label { display: block; margin-bottom: 8px; color: #bbb; font-weight: bold; }
         input, select { width: 100%; padding: 12px; border: 1px solid #444; background: #2a2a2a; color: #fff; border-radius: 8px; box-sizing: border-box; }
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        button { width: 100%; padding: 16px; background: linear-gradient(45deg, #a67c00, #d4af37); border: none; color: #000; font-weight: 800; font-size: 18px; border-radius: 8px; cursor: pointer; margin-top: 30px; }
-        button:disabled { background: #444; color: #888; }
+        .unit { font-size: 12px; color: var(--gold); margin-right: 5px; }
+        button { width: 100%; padding: 16px; background: linear-gradient(45deg, #a67c00, #d4af37); border: none; color: #000; font-weight: 800; font-size: 18px; border-radius: 8px; cursor: pointer; margin-top: 30px; transition: 0.3s; }
+        button:hover { opacity: 0.9; transform: scale(1.01); }
         @media (max-width: 500px) { .grid { grid-template-columns: 1fr; } }
     </style>
 </head>
@@ -30,45 +31,84 @@
         <div class="section-header">هوية القلعة</div>
         <div class="form-group">
             <label>اسم القلعة</label>
-            <input type="text" name="castle_name" id="castle_name" required>
+            <input type="text" name="castle_name" required placeholder="ادخل اسم قلعتك هنا">
         </div>
 
         <div class="grid">
             <div class="form-group">
-                <label>نوع التخصص</label>
-                <select name="platform" id="platform">
+                <label>نوع المنصة</label>
+                <select name="platform">
                     <option value="رماه">1- رماه</option>
                     <option value="ثكنه">2- ثكنه</option>
                     <option value="خطين">3- خطين</option>
                 </select>
             </div>
             <div class="form-group">
-                <label>بور القلعة</label>
-                <input type="number" name="power" id="power" required>
+                <label>بور القلعة <span class="unit">(بالمليار)</span></label>
+                <input type="number" step="0.01" name="power" required placeholder="مثال: 1.5">
             </div>
         </div>
 
-        <div class="section-header">القوات والعتاد</div>
+        <div class="section-header">جاهزية الأبطال</div>
         <div class="grid">
-            <div class="form-group"><label>مدرع رماة</label><input type="text" name="army_armored_archers"></div>
-            <div class="form-group"><label>مدرع ثكنة</label><input type="text" name="army_armored_barracks"></div>
+            <div class="form-group">
+                <label>أبطال الرماة</label>
+                <select name="archers_heroes">
+                    <option value="كاملة">1- كاملة</option>
+                    <option value="ناقص بطل">2- ناقص بطل</option>
+                    <option value="ناقص بطلين">3- ناقص بطلين</option>
+                    <option value="ناقص 3 أبطال">4- ناقص 3 أبطال</option>
+                    <option value="ناقص 4 أبطال">5- ناقص 4 أبطال</option>
+                    <option value="ناقص 5 أبطال">6- ناقص 5 أبطال</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>أبطال الثكنة</label>
+                <select name="barracks_heroes">
+                    <option value="كاملة">1- كاملة</option>
+                    <option value="ناقص بطل">2- ناقص بطل</option>
+                    <option value="ناقص بطلين">3- ناقص بطلين</option>
+                    <option value="ناقص 3 أبطال">4- ناقص 3 أبطال</option>
+                    <option value="ناقص 4 أبطال">5- ناقص 4 أبطال</option>
+                    <option value="ناقص 5 أبطال">6- ناقص 5 أبطال</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="section-header">تطويرات المعهد</div>
+        <div class="grid">
+            <div class="form-group">
+                <label>لفل المارد</label>
+                <input type="number" name="djinn_lvl" placeholder="مثال: 80">
+            </div>
+            <div class="form-group">
+                <label>لفل النسر</label>
+                <input type="number" name="eagle_lvl" placeholder="مثال: 50">
+            </div>
+        </div>
+
+        <div class="section-header">القوات والعتاد <span style="font-size: 12px; color: #888;">(الأرقام بالمليون)</span></div>
+        <div class="grid">
+            <div class="form-group"><label>مدرع رماة <span class="unit">(مليون)</span></label><input type="number" step="0.1" name="army_armored_archers"></div>
+            <div class="form-group"><label>مدرع ثكنة <span class="unit">(مليون)</span></label><input type="number" step="0.1" name="army_armored_barracks"></div>
         </div>
         <div class="grid">
-            <div class="form-group"><label>T12 رماة</label><input type="text" name="army_t12_archers"></div>
-            <div class="form-group"><label>T12 ثكنة</label><input type="text" name="army_t12_barracks"></div>
+            <div class="form-group"><label>T12 رماة <span class="unit">(مليون)</span></label><input type="number" step="0.1" name="army_t12_archers"></div>
+            <div class="form-group"><label>T12 ثكنة <span class="unit">(مليون)</span></label><input type="number" step="0.1" name="army_t12_barracks"></div>
         </div>
-        <div class="form-group"><label>كمية النيزك</label><input type="text" name="meteor_count" id="meteor_count"></div>
+        <div class="form-group">
+            <label>كمية النيزك</label>
+            <input type="text" name="meteor_count" placeholder="مثال: 500 ألف">
+        </div>
 
         <button type="submit" id="submitBtn">إرسال التقارير للديوان</button>
     </form>
 </div>
 
 <script>
-    // تحديث العنوان تلقائياً حسب الشهر الحالي
     const d = new Date();
     document.getElementById('dynamicTitle').innerText = "استبيان مملكة 92 - شهر " + (d.getMonth() + 1);
 
-    // الرابط الخاص بك تم وضعه هنا بنجاح
     const scriptURL = 'https://script.google.com/macros/s/AKfycbxjTv1WGgFj3LC7RdXtJZ3Eo2kJJ-HPyHJ60AMDfhlF7gscOjsrxg-xBq_hPhf0Fx2v/exec';
     const form = document.getElementById('kingdomForm');
     const btn = document.getElementById('submitBtn');
@@ -81,13 +121,12 @@
         fetch(scriptURL, { method: 'POST', body: new FormData(form)})
             .then(response => {
                 alert('تم التحديث بنجاح! نراكم في ساحة المعركة.');
-                form.reset(); // مسح البيانات بعد الإرسال بنجاح
+                form.reset();
                 btn.disabled = false;
                 btn.innerText = 'إرسال التقارير للديوان';
             })
             .catch(error => {
-                console.error('Error!', error.message);
-                alert('خطأ في الإرسال، تأكد من اتصالك بالإنترنت');
+                alert('حدث خطأ في الإرسال، جرب مرة أخرى');
                 btn.disabled = false;
                 btn.innerText = 'إرسال التقارير للديوان';
             });
